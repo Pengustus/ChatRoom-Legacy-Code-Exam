@@ -23,7 +23,8 @@
 					<tr>
 						<td>
 							<form method="post">
-								<button class="btn btn-primary" asp-route-userId="@user.Id">@user.UserName</button>
+								<input type="hidden" name="userId" value="@user.Id" />
+								<button type="submit" class="btn btn-primary">@user.UserName</button>
 								<input type="hidden" asp-for="Id" value="@this.Model.Id"/>
 							</form>
 						</td>

@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 using ChatRoom.Data;
 
-namespace ChatRoom.WebApp.Models.ChatRoom
+namespace ChatRoom.Services.Models.ChatRoom
 {
     public class UserFormModel
     {

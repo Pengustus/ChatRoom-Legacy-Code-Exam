@@ -74,6 +74,7 @@ namespace ChatRoom.Data
 
                 guestUser = new ChatUser
                 {
+                    Id = "d1a1b2c3-1111-4a2b-8c3d-000000000001",
                     UserName = "guest",
                     NormalizedUserName = "GUEST",
                     Email = "guest@mail.com",
@@ -83,6 +84,7 @@ namespace ChatRoom.Data
 
                 guestTwoUser = new ChatUser
                 {
+                    Id = "d1a1b2c3-2222-4a2b-8c3d-000000000002",
                     UserName = "guest2",
                     NormalizedUserName = "GUEST2",
                     Email = "guest2@mail.com",
@@ -92,6 +94,7 @@ namespace ChatRoom.Data
 
                 mariaUser = new ChatUser
                 {
+                    Id = "d1a1b2c3-3333-4a2b-8c3d-000000000003",
                     UserName = "maria",
                     NormalizedUserName = "MARIA",
                     Email = "maria@mail.com",

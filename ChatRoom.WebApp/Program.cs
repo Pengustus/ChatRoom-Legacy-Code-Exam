@@ -1,4 +1,7 @@
 ﻿using ChatRoom.Data;
+using ChatRoom.Services;
+using ChatRoom.Services.Contracts;
+
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +25,12 @@ builder.Services
         options.Password.RequiredUniqueChars = 0;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>();
+
+// Application services
+builder.Services.AddScoped<IChatService, ChatService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IMessageService, MessageService>();
+builder.Services.AddScoped<IHomeService, HomeService>();
 
 // Add services to the container
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

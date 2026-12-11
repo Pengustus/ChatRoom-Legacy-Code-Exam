@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 
 using ChatRoom.Data;
 
@@ -15,18 +16,17 @@ namespace ChatRoom.Tests.Common
         public TestDb()
         {
             this.uniqueDbName = $"ChatRoom-TestDb-{DateTime.Now.Ticks}";
-            this.SeedDatabase();
         }
 
-        public ChatUser GuestUser { get; private set; }
+        public ChatUser GuestUser { get; private set; } = null!;
 
-        public ChatUser GuestUserTwo { get; private set; }
+        public ChatUser GuestUserTwo { get; private set; } = null!;
 
-        public ChatUser UserMaria { get; private set; }
+        public ChatUser UserMaria { get; private set; } = null!;
 
-        public Data.ChatRoom LondonChatRoom { get; private set; }
+        public Data.ChatRoom LondonChatRoom { get; private set; } = null!;
 
-        public Data.ChatRoom UniChatRoom { get; private set; }
+        public Data.ChatRoom UniChatRoom { get; private set; } = null!;
 
         public ApplicationDbContext CreateDbContext()
         {
@@ -37,14 +37,14 @@ namespace ChatRoom.Tests.Common
             return new ApplicationDbContext(optionsBuilder.Options, false);
         }
 
-        private void SeedDatabase()
+        public async Task SeedDatabaseAsync()
         {
-            ApplicationDbContext dbContext = this.CreateDbContext();
+            using ApplicationDbContext dbContext = this.CreateDbContext();
             UserStore<ChatUser> userStore = new UserStore<ChatUser>(dbContext);
             PasswordHasher<ChatUser> hasher = new PasswordHasher<ChatUser>();
             UpperInvariantLookupNormalizer normalizer = new UpperInvariantLookupNormalizer();
             UserManager<ChatUser> userManager = new UserManager<ChatUser>(
-                userStore, null, hasher, null, null, normalizer, null, null, null);
+                userStore, null!, hasher, null!, null!, normalizer, null!, null!, null!);
 
             // Create GuestUser
             this.GuestUser = new ChatUser
@@ -54,9 +54,8 @@ namespace ChatRoom.Tests.Common
                 Email = "guest@mail.com",
                 NormalizedEmail = "guest@mail.com",
             };
-            userManager
-                .CreateAsync(this.GuestUser, this.GuestUser.UserName)
-                .Wait();
+            await userManager
+                .CreateAsync(this.GuestUser, this.GuestUser.UserName);
 
             // Create GuestUserTwo
             this.GuestUserTwo = new ChatUser
@@ -66,9 +65,8 @@ namespace ChatRoom.Tests.Common
                 Email = "guestTwo@mail.com",
                 NormalizedEmail = "guesttwo@mail.com",
             };
-            userManager
-                .CreateAsync(this.GuestUserTwo, this.GuestUserTwo.UserName)
-                .Wait();
+            await userManager
+                .CreateAsync(this.GuestUserTwo, this.GuestUserTwo.UserName);
 
             // Create UserMaria
             this.UserMaria = new ChatUser
@@ -78,9 +76,8 @@ namespace ChatRoom.Tests.Common
                 Email = "maria@mail.com",
                 NormalizedEmail = "maria@mail.com",
             };
-            userManager
-                .CreateAsync(this.UserMaria, this.UserMaria.UserName)
-                .Wait();
+            await userManager
+                .CreateAsync(this.UserMaria, this.UserMaria.UserName);
 
             // GuestUser has LondonChatRoom
             this.LondonChatRoom = new Data.ChatRoom
@@ -121,7 +118,7 @@ namespace ChatRoom.Tests.Common
                 ChatUserId = this.GuestUserTwo.Id,
             });
 
-            dbContext.SaveChanges();
+            await dbContext.SaveChangesAsync();
         }
     }
 }

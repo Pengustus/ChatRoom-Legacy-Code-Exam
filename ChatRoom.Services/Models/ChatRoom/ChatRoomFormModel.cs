@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 using ChatRoom.Data;
 
-namespace ChatRoom.WebApp.Models.ChatRoom
+namespace ChatRoom.Services.Models.ChatRoom
 {
     using static DataConstants;
 
